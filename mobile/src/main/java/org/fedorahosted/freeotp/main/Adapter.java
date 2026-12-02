@@ -244,6 +244,12 @@ public class Adapter extends SelectableAdapter<ViewHolder> implements ViewHolder
     }
 
     public void move(int fromPosition, int toPosition) {
+        int size = mItems.size();
+        if (fromPosition < 0 || fromPosition >= size || toPosition < 0 || toPosition >= size) {
+            throw new IndexOutOfBoundsException(
+                    "Move from " + fromPosition + " to " + toPosition + " for " + size + " items");
+        }
+
         String uuid = mItems.remove(fromPosition);
         mItems.add(toPosition, uuid);
         if (storeItems().commit()) {
